@@ -1,20 +1,59 @@
+# Python environment and cache
 .venv/
-node_modules/
-dist/
+venv/
 __pycache__/
 .pytest_cache/
+*.pyc
+*.pyo
+
+# Node.js and frontend build
+node_modules/
+dist/
+frontend/.git-backup/
+
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
+
+# Raw dataset
+/dataset/
+
+# Raw videos
+/data/raw_videos/*
+!/data/raw_videos/.gitkeep
+/data/raw/
+
+# Generated landmark data
+/data/landmarks/*
+!/data/landmarks/.gitkeep
+
+# Cleaned motion data
+/data/cleaned_motion/*
+!/data/cleaned_motion/.gitkeep
+
+# Generated reports
+/data/reports/*
+!/data/reports/.gitkeep
+
+# Processed data and overlay videos
+/data/processed/*
+!/data/processed/.gitkeep
+
+# Downloaded models and ML checkpoints
+/models/
 *.pt
 *.pth
 *.ckpt
-frontend/.git-backup/
-data/raw_videos/*
-!data/raw_videos/.gitkeep
-data/landmarks/*
-!data/landmarks/.gitkeep
-data/cleaned_motion/*
-!data/cleaned_motion/.gitkeep
-data/reports/*
-!data/reports/.gitkeep
+*.onnx
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

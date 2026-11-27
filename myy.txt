@@ -1,0 +1,46 @@
+python scripts\extract_landmarks.py --video "dataset\raw\LOVE\video02.mp4"
+
+
+
+1. import the npz file
+import numpy as np
+
+data = np.load(
+    "data/landmarks/LOVE/video01_landmarks.npz"
+)
+
+
+
+2. missing frames
+
+print(
+    "Left missing frames:",
+    np.where(~data["left_hand_valid"])[0]
+)
+
+print(
+    "Right missing frames:",
+    np.where(~data["right_hand_valid"])[0]
+)
+
+
+
+
+3. missing frame,s timestamps
+left_missing = np.where(
+    ~data["left_hand_valid"]
+)[0]
+
+right_missing = np.where(
+    ~data["right_hand_valid"]
+)[0]
+
+print(
+    "Left missing timestamps:",
+    data["timestamps_ms"][left_missing]
+)
+
+print(
+    "Right missing timestamps:",
+    data["timestamps_ms"][right_missing]
+)

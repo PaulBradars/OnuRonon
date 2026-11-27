@@ -1,1 +1,2 @@
 recording_id,gloss_id,variant_id,signer_id,video_path,fps,frame_count,width,height,duration_seconds,sign_start_seconds,sign_end_seconds,dominant_hand,review_status,reviewer_id,notes,created_at
+rec_141b556e810548a28ae839984313bbfc,APNI,default,apni,data/raw_videos/7329f0f30ce74fd2892492f480001846.mp4,30.0,41,1920,1080,1.3666666666666667,,,right,unreviewed,,,2026-11-19T05:45:46.622467+00:00
