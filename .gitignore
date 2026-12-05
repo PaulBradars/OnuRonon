@@ -3,6 +3,8 @@
 venv/
 __pycache__/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
 *.pyc
 *.pyo
 
@@ -27,10 +29,19 @@ frontend/.git-backup/
 # Generated landmark data
 /data/landmarks/*
 !/data/landmarks/.gitkeep
+/data/landmarks_v2_eval/
+/data/landmarks_v2_corrected/
+/data/landmarks_v4_full_raw/
+/data/landmarks_v4_full_corrected/
+/data/face_v2/
 
 # Cleaned motion data
 /data/cleaned_motion/*
 !/data/cleaned_motion/.gitkeep
+
+# Reconstructed landmarks and quality reports
+/data/reconstructed/
+/data/quality_reports/
 
 # Generated reports
 /data/reports/*
@@ -39,6 +50,22 @@ frontend/.git-backup/
 # Processed data and overlay videos
 /data/processed/*
 !/data/processed/.gitkeep
+/frontend/public/previews/
+/frontend/public/previews_hand_v2/
+/frontend/public/previews_hand_v2_corrected/
+/frontend/public/previews_full_v2/
+/frontend/public/previews_torso_v2/
+/frontend/public/previews_torso_frame_v3/
+/frontend/public/previews_image_aligned_v4/
+/frontend/public/previews_stabilized_v5/
+/frontend/public/previews_exmr_v6/
+/frontend/public/previews_exmr_download_v7/
+/frontend/public/previews_exmr_avatar_only_v8/
+
+# Experimental models and results
+/experiments/exmr_upstream/
+/experiments/exmr_runs/
+/exmr_test_results/
 
 # Downloaded models and ML checkpoints
 /models/
@@ -46,6 +73,33 @@ frontend/.git-backup/
 *.pth
 *.ckpt
 *.onnx
+*.safetensors
+*.h5
+*.tflite
+*.task
+*.pkl
+*.joblib
+
+# Software installers and executables
+*.exe
+*.msi
+*.msix
+*.dmg
+*.AppImage
+*.deb
+*.rpm
+
+# Compressed archives
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+
+# Temporary download directories
+/New folder/
+/downloads/
 
 # IDE settings
 .vscode/
@@ -54,6 +108,16 @@ frontend/.git-backup/
 # Operating system files
 .DS_Store
 Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.part
+*.crdownload
 
 # Logs
 *.log
+/logs/

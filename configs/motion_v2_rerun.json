@@ -1,0 +1,24 @@
+﻿{
+    "avatar":  "assets/avatar/avatar.vrm",
+    "input_root":  "data/landmarks",
+    "output_root":  "data/processed/motion_v2_rerun",
+    "report_root":  "data/quality_reports/motion_v2_rerun",
+    "max_gap_frames":  2,
+    "source_to_avatar_rotation":  [
+                                      [
+                                          -1,
+                                          0,
+                                          0
+                                      ],
+                                      [
+                                          0,
+                                          1,
+                                          0
+                                      ],
+                                      [
+                                          0,
+                                          0,
+                                          -1
+                                      ]
+                                  ]
+}

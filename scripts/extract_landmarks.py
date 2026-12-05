@@ -122,7 +122,10 @@ def separate_hands(hand_result):
 def process_video(
     video_path,
     pose_model,
-    hand_model
+    hand_model,
+    landmark_root=Path("data/landmarks"),
+    overlay_root=Path("data/processed/overlays"),
+    write_overlay=True,
 ):
 
     video_path = Path(video_path)
@@ -145,11 +148,12 @@ def process_video(
     gloss = video_path.parent.name
     video_name = video_path.stem
 
-    landmark_dir = Path("data/landmarks") / gloss
-    overlay_dir = Path("data/processed/overlays") / gloss
+    landmark_dir = Path(landmark_root) / gloss
+    overlay_dir = Path(overlay_root) / gloss
 
     landmark_dir.mkdir(parents=True, exist_ok=True)
-    overlay_dir.mkdir(parents=True, exist_ok=True)
+    if write_overlay:
+        overlay_dir.mkdir(parents=True, exist_ok=True)
 
     landmark_output = (
         landmark_dir /
@@ -160,6 +164,9 @@ def process_video(
         overlay_dir /
         f"{video_name}_overlay.mp4"
     )
+
+    if landmark_output.exists() or (write_overlay and overlay_output.exists()):
+        raise FileExistsError(f"Existing extraction output for {video_path}; choose a new versioned output root")
 
     cap = cv2.VideoCapture(str(video_path))
 
@@ -192,12 +199,8 @@ def process_video(
     print("Frames:", total_frames)
     print("Resolution:", width, "x", height)
 
-    writer = cv2.VideoWriter(
-        str(overlay_output),
-        cv2.VideoWriter_fourcc(*"mp4v"),
-        fps,
-        (width, height)
-    )
+    writer = (cv2.VideoWriter(str(overlay_output), cv2.VideoWriter_fourcc(*"mp4v"),
+                             fps, (width, height)) if write_overlay else None)
 
     BaseOptions = mp.tasks.BaseOptions
     RunningMode = mp.tasks.vision.RunningMode
@@ -371,40 +374,14 @@ def process_video(
             # Overlay video
             # -------------------------
 
-            overlay = frame.copy()
-
-            draw_landmarks(
-                overlay,
-                pose,
-                UPPER_BODY_CONNECTIONS,
-                (0, 255, 0)
-            )
-
-            draw_landmarks(
-                overlay,
-                left,
-                HAND_CONNECTIONS,
-                (255, 0, 0)
-            )
-
-            draw_landmarks(
-                overlay,
-                right,
-                HAND_CONNECTIONS,
-                (0, 0, 255)
-            )
-
-            cv2.putText(
-                overlay,
-                f"{gloss} | frame {frame_index}",
-                (20, 40),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.8,
-                (255, 255, 255),
-                2
-            )
-
-            writer.write(overlay)
+            if writer is not None:
+                overlay = frame.copy()
+                draw_landmarks(overlay, pose, UPPER_BODY_CONNECTIONS, (0, 255, 0))
+                draw_landmarks(overlay, left, HAND_CONNECTIONS, (255, 0, 0))
+                draw_landmarks(overlay, right, HAND_CONNECTIONS, (0, 0, 255))
+                cv2.putText(overlay, f"{gloss} | frame {frame_index}", (20, 40),
+                            cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 255, 255), 2)
+                writer.write(overlay)
 
             frame_index += 1
 
@@ -415,7 +392,8 @@ def process_video(
                 )
 
     cap.release()
-    writer.release()
+    if writer is not None:
+        writer.release()
 
     timestamps = np.asarray(
         timestamps,
@@ -518,9 +496,10 @@ def process_video(
     print("Saved landmarks:")
     print(landmark_output)
 
-    print()
-    print("Saved overlay:")
-    print(overlay_output)
+    if writer is not None:
+        print()
+        print("Saved overlay:")
+        print(overlay_output)
 
 
 if __name__ == "__main__":
@@ -541,11 +520,17 @@ if __name__ == "__main__":
         "--hand-model",
         default="models/hand_landmarker.task"
     )
+    parser.add_argument("--landmark-root", type=Path, default=Path("data/landmarks"))
+    parser.add_argument("--overlay-root", type=Path, default=Path("data/processed/overlays"))
+    parser.add_argument("--no-overlay", action="store_true")
 
     args = parser.parse_args()
 
     process_video(
         args.video,
         args.pose_model,
-        args.hand_model
+        args.hand_model,
+        args.landmark_root,
+        args.overlay_root,
+        write_overlay=not args.no_overlay,
     )

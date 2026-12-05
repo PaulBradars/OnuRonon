@@ -43,7 +43,7 @@ def test_non_monotonic_timestamps_rejected():
 
 
 def test_pyav_presentation_timestamps(tmp_path):
-    pytest.importorskip("av")
+    pytest.importorskip("av", exc_type=ImportError)
     path = tmp_path / "sample.avi"
     make_video(path)
     reader = VideoReader(path, decoder="pyav")

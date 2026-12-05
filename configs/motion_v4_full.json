@@ -1,0 +1,8 @@
+{
+  "avatar": "assets/avatar/avatar.vrm",
+  "input_root": "data/landmarks_v4_full_corrected",
+  "output_root": "data/processed/motion_v4_full",
+  "report_root": "data/quality_reports/motion_v4_full",
+  "max_gap_frames": 2,
+  "source_to_avatar_rotation": [[-1, 0, 0], [0, 1, 0], [0, 0, -1]]
+}

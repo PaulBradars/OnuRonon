@@ -1,4 +1,8 @@
-# BdSL video dataset manager
+﻿# BdSL video dataset manager
+
+## Motion reconstruction v2
+
+The current experimental video-to-motion pipeline is documented in [docs/landmark_reconstruction_v2.md](docs/landmark_reconstruction_v2.md). Its avatar-independent output is under `data/processed/canonical_motion_v2/`; the VRM hand preview correction with local finger-shape fallback is under `data/processed/hand_retarget_v3_localshape/`. The latest quality summary is under `data/quality_reports/motion_v3_cross_gloss/`. The main frontend can compare source video with candidate arm and hand motion as described in [frontend/README.md](frontend/README.md). These outputs are for review; they have not been validated as linguistically accurate training data.
 
 This repository contains the first dataset management component for OnuRonon. It registers original BdSL sign videos and their annotations. The starter vocabulary has provisional labels for `APNI` (আপনি), `CHA` (চা), and `KHAWA` (খাওয়া). A BdSL fluent reviewer should verify the labels and each recording. No example videos are included.
 
